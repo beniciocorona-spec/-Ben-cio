@@ -1025,3 +1025,40 @@ chat.scrollHeight;
 
 
 </script>
+<!-- BOTÃO PARA ENTRAR NO CHAT -->
+
+<button class="chat-btn" onclick="abrirChat()">
+💬 Entrar no Chat
+</button>
+
+
+<!-- ÁREA DO CHAT -->
+
+<div id="areaChat" class="chat-box" style="display:none;">
+
+<h2>
+💬 Conversando com <span id="nomeChat"></span>
+</h2>
+
+
+<div id="mensagens">
+
+<p>
+<b>Usuário:</b> Olá! Vamos trocar figurinhas?
+</p>
+
+</div>
+
+
+<input 
+id="novaMensagem"
+placeholder="Digite uma mensagem..."
+>
+
+
+<button onclick="enviarMensagem()">
+Enviar
+</button>
+
+
+</div>
