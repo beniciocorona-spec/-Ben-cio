@@ -296,20 +296,732 @@ mostrar();
 
 </body>
 </html>
-<div class="chat">
-    <h3>💬 Chat</h3>
+<!DOCTYPE html>
+<html lang="pt-BR">
 
-    <div id="mensagens" class="mensagens">
-        <p><b>João:</b> Olá! Tenho a figurinha 44 para trocar.</p>
-    </div>
+<head>
 
-    <input
-        type="text"
-        id="texto"
-        placeholder="Digite sua mensagem..."
-    >
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <button onclick="enviarMensagem()">
-        Enviar
-    </button>
+<title>Troca de Figurinhas Copa 2026</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial;
+    background:#eeeeee;
+}
+
+header{
+    background:#009739;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+.container{
+    max-width:600px;
+    margin:auto;
+    padding:20px;
+}
+
+
+.card{
+
+    background:white;
+    padding:20px;
+    border-radius:20px;
+    box-shadow:0 5px 20px #aaa;
+    text-align:center;
+
+}
+
+
+.perfil{
+
+    width:120px;
+    height:120px;
+    border-radius:50%;
+
+}
+
+
+.lista{
+
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:15px;
+
+}
+
+
+.figurinha{
+
+    width:90px;
+    background:#fff;
+    border-radius:10px;
+    padding:5px;
+    cursor:pointer;
+    box-shadow:0 3px 10px #bbb;
+    transition:.3s;
+
+}
+
+
+.figurinha img{
+
+    width:80px;
+    height:100px;
+    border-radius:8px;
+
+}
+
+
+.figurinha:hover{
+
+    transform:scale(1.1);
+
+}
+
+
+.selecionada{
+
+    background:#ff3366;
+    color:white;
+    border:3px solid gold;
+
+}
+
+
+button{
+
+    padding:15px;
+    border:none;
+    border-radius:15px;
+    margin:10px;
+    cursor:pointer;
+    font-size:16px;
+
+}
+
+
+.like{
+
+background:#ff3366;
+color:white;
+
+}
+
+
+.passar{
+
+background:#ddd;
+
+}
+
+
+
+.chat{
+
+margin-top:30px;
+background:white;
+padding:20px;
+border-radius:20px;
+
+}
+
+
+#mensagens{
+
+height:150px;
+overflow:auto;
+border:1px solid #ccc;
+padding:10px;
+
+}
+
+
+input{
+
+padding:12px;
+width:70%;
+
+}
+
+
+.enviar{
+
+background:#009739;
+color:white;
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+<h1>⚽ TrocaFig 2026</h1>
+
+<p>Troque suas figurinhas da Copa do Mundo</p>
+
+</header>
+
+
+
+<div class="container">
+
+
+<div class="card">
+
+
+<img class="perfil"
+src="https://via.placeholder.com/120">
+
+
+<h2 id="nome">
+João
+</h2>
+
+
+<p>
+📍 Curitiba
+</p>
+
+
+
+<h3>
+Figurinhas para trocar
+</h3>
+
+
+<div class="lista" id="troca">
+
+
 </div>
+
+
+
+
+<h3>
+Figurinhas que procura
+</h3>
+
+
+<div class="lista" id="procura">
+
+
+</div>
+
+
+
+<button class="passar"
+onclick="proximo()">
+
+❌ Passar
+
+</button>
+
+
+<button class="like"
+onclick="match()">
+
+❤️ Curtir
+
+</button>
+
+
+<h3 id="resultado"></h3>
+
+
+</div>
+
+
+
+
+<div class="chat">
+
+
+<h2>
+💬 Chat da troca
+</h2>
+
+
+<div id="mensagens">
+
+<p>
+João: Tenho a figurinha que você precisa!
+</p>
+
+</div>
+
+
+<br>
+
+
+<input id="texto"
+placeholder="Digite uma mensagem">
+
+
+<button class="enviar"
+onclick="enviar()">
+
+Enviar
+
+</button>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+<script>
+
+
+let usuarios=[
+
+
+{
+
+nome:"João",
+
+troca:[
+
+{
+numero:12,
+imagem:"https://via.placeholder.com/80x100?text=12"
+},
+
+{
+numero:44,
+imagem:"https://via.placeholder.com/80x100?text=44"
+},
+
+{
+numero:77,
+imagem:"https://via.placeholder.com/80x100?text=77"
+}
+
+],
+
+
+procura:[
+
+{
+numero:20,
+imagem:"https://via.placeholder.com/80x100?text=20"
+},
+
+{
+numero:80,
+imagem:"https://via.placeholder.com/80x100?text=80"
+}
+
+]
+
+},
+
+
+
+{
+
+nome:"Maria",
+
+troca:[
+
+{
+numero:20,
+imagem:"https://via.placeholder.com/80x100?text=20"
+},
+
+{
+numero:80,
+imagem:"https://via.placeholder.com/80x100?text=80"
+}
+
+],
+
+
+procura:[
+
+{
+numero:12,
+imagem:"https://via.placeholder.com/80x100?text=12"
+}
+
+]
+
+}
+
+
+];
+
+
+
+let atual=0;
+
+
+
+function criar(fig){
+
+return `
+
+
+<div class="figurinha"
+onclick="selecionar(this)">
+
+
+<img src="${fig.imagem}">
+
+
+<p>
+#${fig.numero}
+</p>
+
+
+</div>
+
+
+`;
+
+}
+
+
+
+
+function mostrar(){
+
+
+let usuario=usuarios[atual];
+
+
+document.getElementById("nome").innerHTML=
+usuario.nome;
+
+
+
+let troca="";
+
+
+usuario.troca.forEach(function(fig){
+
+troca+=criar(fig);
+
+});
+
+
+document.getElementById("troca").innerHTML=troca;
+
+
+
+
+let procura="";
+
+
+usuario.procura.forEach(function(fig){
+
+procura+=criar(fig);
+
+});
+
+
+document.getElementById("procura").innerHTML=procura;
+
+
+}
+
+
+
+function selecionar(item){
+
+
+item.classList.toggle("selecionada");
+
+
+}
+
+
+
+function proximo(){
+
+
+atual++;
+
+
+if(atual>=usuarios.length){
+
+atual=0;
+
+}
+
+
+mostrar();
+
+
+}
+
+
+
+function match(){
+
+
+document.getElementById("resultado").innerHTML=
+
+"🎉 Match encontrado! Vocês podem realizar uma troca!";
+
+
+}
+
+
+
+
+function enviar(){
+
+
+let texto=
+document.getElementById("texto").value;
+
+
+
+if(texto==""){
+
+return;
+
+}
+
+
+
+document.getElementById("mensagens").innerHTML +=
+
+
+"<p><b>Você:</b> "+texto+"</p>";
+
+
+
+document.getElementById("texto").value="";
+
+
+}
+
+
+
+mostrar();
+
+
+
+</script>
+
+
+</body>
+
+</html>
+<!-- CHAT -->
+
+<div class="chat-box">
+
+<h2>💬 Chat da Troca</h2>
+
+<div id="chat-mensagens">
+
+<p class="recebida">
+<b>Maria:</b> Oi! Tenho a figurinha #44 que você precisa.
+</p>
+
+</div>
+
+
+<div class="campo-chat">
+
+<input 
+id="mensagem"
+type="text"
+placeholder="Digite sua mensagem..."
+>
+
+
+<button onclick="enviarMensagem()">
+Enviar
+</button>
+
+
+</div>
+
+</div>
+
+
+<style>
+
+.chat-box{
+
+background:white;
+margin-top:30px;
+padding:20px;
+border-radius:20px;
+box-shadow:0 5px 15px rgba(0,0,0,.2);
+
+}
+
+
+#chat-mensagens{
+
+height:250px;
+overflow-y:auto;
+background:#f5f5f5;
+padding:15px;
+border-radius:10px;
+
+}
+
+
+.recebida{
+
+background:#ddd;
+padding:10px;
+border-radius:15px;
+width:70%;
+
+}
+
+
+.enviada{
+
+background:#009739;
+color:white;
+padding:10px;
+border-radius:15px;
+width:70%;
+margin-left:auto;
+
+}
+
+
+.campo-chat{
+
+display:flex;
+gap:10px;
+margin-top:15px;
+
+}
+
+
+.campo-chat input{
+
+flex:1;
+padding:12px;
+border-radius:10px;
+border:1px solid #ccc;
+
+}
+
+
+.campo-chat button{
+
+background:#009739;
+color:white;
+border:none;
+padding:12px 20px;
+border-radius:10px;
+cursor:pointer;
+
+}
+
+
+</style>
+
+
+<script>
+
+
+function enviarMensagem(){
+
+
+let campo =
+document.getElementById("mensagem");
+
+
+let texto =
+campo.value;
+
+
+
+if(texto.trim()==""){
+
+return;
+
+}
+
+
+
+let chat =
+document.getElementById("chat-mensagens");
+
+
+
+chat.innerHTML +=
+
+`
+<p class="enviada">
+
+<b>Você:</b> ${texto}
+
+</p>
+`;
+
+
+
+campo.value="";
+
+
+
+chat.scrollTop =
+chat.scrollHeight;
+
+
+
+// resposta automática simulando outro usuário
+
+setTimeout(function(){
+
+
+chat.innerHTML +=
+
+`
+
+<p class="recebida">
+
+<b>João:</b> Legal! Podemos fazer essa troca 👍
+
+</p>
+
+`;
+
+
+
+chat.scrollTop =
+chat.scrollHeight;
+
+
+
+},1000);
+
+
+
+}
+
+
+</script>
