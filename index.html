@@ -1,317 +1,298 @@
-+--------------------------------------------------+
-|                  StickerMatch                    |
-|                                                  |
-| 🏆 Troque figurinhas da Copa 2026                |
-|                                                  |
-| ✔ Encontre colecionadores perto de você          |
-| ✔ Match automático pelas figurinhas             |
-| ✔ Chat seguro para combinar trocas              |
-|                                                  |
-| [ Entrar ]       [ Criar Conta ]                |
-+--------------------------------------------------+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>TrocaFigurinhas 2026</title>
+
+<style>
+
+body{
+    margin:0;
+    background:#f2f2f2;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+header{
+    background:#009739;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+header h1{
+    margin:0;
+}
+
+.container{
+    width:90%;
+    max-width:700px;
+    margin:auto;
+    padding:20px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    font-size:16px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    margin-bottom:20px;
+}
+
+.card{
+    background:white;
+    border-radius:15px;
+    box-shadow:0 0 15px rgba(0,0,0,.15);
+    padding:20px;
+}
+
+img{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    display:block;
+    margin:auto;
+}
+
+h2{
+    text-align:center;
+}
+
+.lista{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    justify-content:center;
+}
 
+.item{
+    background:#009739;
+    color:white;
+    padding:8px 12px;
+    border-radius:20px;
+}
 
+.botoes{
+    display:flex;
+    justify-content:space-around;
+    margin-top:25px;
+}
 
+button{
+    padding:15px 25px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:18px;
+}
 
+.like{
+    background:#ff3366;
+    color:white;
+}
 
+.passar{
+    background:#dddddd;
+}
 
+.match{
+    margin-top:20px;
+    text-align:center;
+    color:green;
+    font-weight:bold;
+}
 
+footer{
+    text-align:center;
+    padding:30px;
+}
 
+</style>
 
+</head>
 
+<body>
 
+<header>
 
+<h1>⚽ Troca Figurinhas Copa 2026</h1>
 
+<p>Encontre pessoas para trocar figurinhas.</p>
 
+</header>
 
+<div class="container">
 
+<input
+type="text"
+placeholder="Pesquisar figurinha (ex: 12)"
+onkeyup="pesquisar(this.value)"
+>
 
+<div class="card">
 
+<img id="foto"
+src="https://via.placeholder.com/120">
 
-----------------------------------
+<h2 id="nome"></h2>
 
+<p><b>Cidade:</b> <span id="cidade"></span></p>
 
+<h3>Tenho para trocar</h3>
 
+<div class="lista" id="troca"></div>
 
+<h3>Estou procurando</h3>
 
+<div class="lista" id="procura"></div>
 
+<div class="botoes">
 
+<button class="passar" onclick="proximo()">
+❌ Passar
+</button>
 
+<button class="like" onclick="match()">
+❤️ Curtir
+</button>
 
-👤 João
-📍 Curitiba - PR
-⭐ Nível: Colecionador
+</div>
 
-Álbum: 82% completo
+<div class="match" id="mensagem"></div>
 
+</div>
 
+</div>
 
+<footer>
 
+Projeto demonstrativo para GitHub Pages
 
+</footer>
 
+<script>
 
+const usuarios=[
 
+{
+nome:"João",
+cidade:"Curitiba",
+foto:"https://via.placeholder.com/120/009739/FFFFFF",
+troca:[12,44,77,105],
+procura:[20,80,110]
+},
 
+{
+nome:"Maria",
+cidade:"São Paulo",
+foto:"https://via.placeholder.com/120/FF3366/FFFFFF",
+troca:[20,50,90],
+procura:[12,44]
+},
 
+{
+nome:"Lucas",
+cidade:"Belo Horizonte",
+foto:"https://via.placeholder.com/120/0044AA/FFFFFF",
+troca:[30,55,80],
+procura:[77,105]
+}
 
-Possui:
-12
-34
-88
-91
-120
+];
 
-Procura:
-5
-16
-102
+let indice=0;
 
+function mostrar(){
 
+let u=usuarios[indice];
 
+document.getElementById("foto").src=u.foto;
 
+document.getElementById("nome").innerHTML=u.nome;
 
+document.getElementById("cidade").innerHTML=u.cidade;
 
+document.getElementById("troca").innerHTML="";
 
+document.getElementById("procura").innerHTML="";
 
+u.troca.forEach(function(n){
 
+document.getElementById("troca").innerHTML+=
+"<div class='item'>"+n+"</div>";
 
+});
 
-Distância: 3 km
+u.procura.forEach(function(n){
 
-⭐⭐⭐⭐ Compatibilidade: 80%
+document.getElementById("procura").innerHTML+=
+"<div class='item'>"+n+"</div>";
 
-[ ❤️ Trocar ]
-[ ❌ Passar ]
+});
 
+document.getElementById("mensagem").innerHTML="";
 
+}
 
+function proximo(){
 
+indice++;
 
+if(indice>=usuarios.length){
 
+indice=0;
 
+}
 
+mostrar();
 
+}
 
+function match(){
 
-----------------------------------
+document.getElementById("mensagem").innerHTML=
+"🎉 Match! Vocês podem conversar para trocar figurinhas.";
 
-Você procura:
+}
 
-88
-120
+function pesquisar(numero){
 
-João possui:
+if(numero==""){
 
-88
-120
+mostrar();
 
-Você possui:
+return;
 
-102
-17
+}
 
-João procura:
+let listaTroca=document.getElementById("troca");
 
-102
+let listaProcura=document.getElementById("procura");
 
-💚 Troca perfeita encontrada!
+Array.from(listaTroca.children).forEach(function(item){
 
-💚 3 possíveis trocas
+item.style.display=
+item.innerHTML.includes(numero)
+?"block":"none";
 
-✔ João tem:
-88
-120
-145
+});
 
-✔ Você tem:
-102
-180
-200
+Array.from(listaProcura.children).forEach(function(item){
 
-Minhas repetidas
+item.style.display=
+item.innerHTML.includes(numero)
+?"block":"none";
 
-12
-17
-22
-44
-58
-91
-102
-143
+});
 
-Editar
+}
 
-Ainda preciso
+mostrar();
 
-3
-8
-15
-16
-88
-121
-205
+</script>
 
-Compatibilidade
-
-⭐⭐⭐⭐☆
-
-85%
-
-Você possui 4 figurinhas que João procura.
-
-João possui 5 figurinhas que você procura.
-
-------------------------
-
-João
-
-📍 Curitiba
-
-✔ Disponível hoje
-
-Você:
-Tenho a 102.
-
-João:
-Tenho a 88.
-
-Você:
-Shopping Palladium?
-
-João:
-Pode ser sábado às 15h.
-
-📎 Enviar foto
-📍 Compartilhar localização
-
-------------------------
-⭐⭐⭐⭐⭐
-
-Como foi a troca?
-
-★★★★★
-
-Comentário:
-
-"Pessoa pontual e muito educada."
-
-Meu Perfil
-
-Nome:
-Pedro
-
-Cidade:
-Curitiba
-
-Álbum completo:
-83%
-
-Trocas realizadas:
-26
-
-Avaliação:
-⭐⭐⭐⭐⭐
-
-Figurinhas repetidas:
-102
-143
-150
-
-Trocas em andamento
-
-🟢 João
-Sábado às 15h
-
-🔵 Lucas
-Esperando resposta
-
-✅ Ana
-Troca concluída
-
-🔔 João enviou uma mensagem.
-
-🔔 Novo Match!
-
-🔔 Maria possui a figurinha 205 que você procura.
-
-🌙 Tema claro
-
-🌑 Tema escuro
-
-Entrar com Google
-
-Entrar com Apple
-
-Entrar com GitHub
-
- _______________________
-
- João
-
- Curitiba
-
- Possui
-
- 12
- 34
- 88
-
- Procura
-
- 17
- 102
-
- ❤️ Trocar
-
- ❌ Passar
-
-_______________________
-Meu Álbum
-
-85% completo
-
-Figurinhas faltando:
-96
-
-Repetidas:
-48
-
-Trocas realizadas:
-34
-
-Matches:
-52
-
-Pesquisar:
-
-[ 102 ]
-
-Resultado
-
-18 pessoas possuem essa figurinha.
-
-Você quer:
-88
-
-João possui:
-88
-
-João quer:
-102
-
-Você possui:
-102
-
-✅ Match perfeito.
-
-Pontuação
-
-+10 por cada troca possível
-
-+20 se morar perto
-
-+15 se ambos tiverem boa avaliação
-
-Resultado:
-
-95% de compatibilidade
+</body>
+</html>
